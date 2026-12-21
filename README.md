@@ -1,6 +1,6 @@
 # Field Notes — Mineral Lab
 
-A touch-friendly, static mineral identification game. Start from the splash screen, explore six illustrated mystery samples, and use animated hardness, UV, scratch-plate, and simulated dilute hydrochloric acid tests to identify each mineral. The hardness kit includes a fingernail, copper penny, knife blade, and ceramic plate. After identifying the full collection, start a fresh round from the completion screen.
+A touch-friendly, static mineral identification game. Each round draws six illustrated mystery samples at random from a collection of twelve. Use the hardness, UV, scratch-plate, and simulated dilute hydrochloric acid tests to identify them; the scratch animation leaves the mineral's characteristic streak color, and the hardness animation shows the selected tool. The hardness kit includes a fingernail, copper penny, knife blade, and ceramic plate. After identifying all six samples, start a fresh round from the completion screen.
 
 ## Run locally
 
