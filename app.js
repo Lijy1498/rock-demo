@@ -9,20 +9,54 @@ const samples = [
 
 const hardnessTools = [
   { id: "fingernail", name: "Fingernail", hardness: 2.5 },
-  { id: "glass", name: "Glass plate", hardness: 5.5 },
-  { id: "steel", name: "Steel nail", hardness: 6.5 },
+  { id: "penny", name: "Copper penny", hardness: 3.5 },
+  { id: "knife", name: "Knife blade", hardness: 5.5 },
   { id: "ceramic", name: "Ceramic plate", hardness: 7 },
 ];
 const testNames = { uv: "UV light", streak: "Scratch plate", acid: "Acid test" };
 const state = Object.fromEntries(samples.map((sample) => [sample.id, { tests: {}, identified: false }]));
 let selectedId = samples[0].id;
 
+const splashScreen = document.querySelector("#splash-screen");
+const gameScreen = document.querySelector("#game-screen");
+const splashTitle = document.querySelector("#splash-title");
+const splashCopy = document.querySelector("#splash-copy");
+const splashStart = document.querySelector("#splash-start");
 const sampleList = document.querySelector("#sample-list");
 const art = document.querySelector("#specimen-art");
 const observationList = document.querySelector("#observation-list");
 const guessSelect = document.querySelector("#mineral-guess");
 const feedback = document.querySelector("#guess-feedback");
 const hardnessContainer = document.querySelector("#hardness-tools");
+const testAnimationClasses = ["is-testing-hardness", "is-testing-uv", "is-testing-streak", "is-testing-acid"];
+
+function animateTest(test) {
+  art.classList.remove(...testAnimationClasses);
+  void art.offsetWidth;
+  art.classList.add(`is-testing-${test}`);
+}
+
+function showSplash(completed = false) {
+  splashTitle.innerHTML = completed ? "Collection<br><span>complete.</span>" : "A field guide<br><span>to the unknown.</span>";
+  splashCopy.textContent = completed
+    ? "You identified all six minerals. Ready to explore the collection again?"
+    : "Six mystery minerals. A few simple tests. Follow the clues and identify each sample.";
+  splashStart.innerHTML = `${completed ? "Play again" : "Start the game"} <span aria-hidden="true">↗</span>`;
+  gameScreen.hidden = true;
+  splashScreen.hidden = false;
+}
+
+function startGame() {
+  for (const sample of samples) {
+    state[sample.id].tests = {};
+    state[sample.id].identified = false;
+  }
+  selectedId = samples[0].id;
+  renderSelected();
+  updateProgress();
+  splashScreen.hidden = true;
+  gameScreen.hidden = false;
+}
 
 function mineralArt(sample, className = "") {
   const [light, mid, dark] = sample.colors;
@@ -126,19 +160,23 @@ hardnessContainer.addEventListener("click", (event) => {
       ? `The ${tool.name.toLowerCase()} (Mohs ${tool.hardness}) scratches the sample. It is softer than this tool.`
       : `Neither produces a clear scratch. The sample and ${tool.name.toLowerCase()} have about the same hardness (Mohs ${tool.hardness}).`;
   recordTest(tool.id, `${tool.name} · MOHS ${tool.hardness}`, text);
+  animateTest("hardness");
 });
 
 document.querySelector("#uv-test").addEventListener("click", () => {
   const sample = samples.find((item) => item.id === selectedId);
   recordTest("uv", testNames.uv, sample.uv);
+  animateTest("uv");
 });
 document.querySelector("#streak-test").addEventListener("click", () => {
   const sample = samples.find((item) => item.id === selectedId);
   recordTest("streak", testNames.streak, `The powder leaves a ${sample.streak.toLowerCase()} streak on the plate.`);
+  animateTest("streak");
 });
 document.querySelector("#acid-test").addEventListener("click", () => {
   const sample = samples.find((item) => item.id === selectedId);
   recordTest("acid", testNames.acid, sample.acid);
+  animateTest("acid");
 });
 
 sampleList.addEventListener("click", (event) => {
@@ -169,9 +207,18 @@ document.querySelector("#identify-button").addEventListener("click", () => {
   updateProgress();
   feedback.textContent = `Correct — sample ${sample.id} is ${sample.name}.`;
   feedback.classList.add("is-correct");
+  if (samples.every((item) => state[item.id].identified)) showSplash(true);
 });
 
-for (const sample of samples) {
+splashStart.addEventListener("click", startGame);
+
+const randomizedSamples = [...samples];
+for (let index = randomizedSamples.length - 1; index > 0; index -= 1) {
+  const swapIndex = Math.floor(Math.random() * (index + 1));
+  [randomizedSamples[index], randomizedSamples[swapIndex]] = [randomizedSamples[swapIndex], randomizedSamples[index]];
+}
+
+for (const sample of randomizedSamples) {
   const option = document.createElement("option");
   option.value = sample.name;
   option.textContent = sample.name;
