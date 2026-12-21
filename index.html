@@ -11,15 +11,33 @@
     <script src="app.js" defer></script>
   </head>
   <body>
-    <header class="topbar">
-      <a class="wordmark" href="#" aria-label="Field Notes Mineral Lab home">
-        <span class="wordmark-icon" aria-hidden="true">F</span>
-        <span>FIELD NOTES <span class="wordmark-divider">/</span> MINERAL LAB</span>
-      </a>
-      <p class="topbar-note"><span class="status-dot" aria-hidden="true"></span> INTERACTIVE FIELD GUIDE</p>
-    </header>
+    <section class="splash-screen" id="splash-screen" aria-labelledby="splash-title">
+      <div class="splash-content">
+        <p class="eyebrow">FIELD NOTES <span>—</span> MINERAL LAB</p>
+        <div class="splash-mark" aria-hidden="true">F</div>
+        <h1 id="splash-title">A field guide<br><span>to the unknown.</span></h1>
+        <p class="splash-copy" id="splash-copy">Six mystery minerals. A few simple tests. Follow the clues and identify each sample.</p>
+        <p class="splash-collection">COLLECTION 01 <span>·</span> SIX SPECIMENS</p>
+        <button class="splash-start" id="splash-start" type="button">Start the game <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="splash-art" aria-hidden="true">
+        <span class="splash-orbit"></span>
+        <span class="splash-crystal splash-crystal-one"></span>
+        <span class="splash-crystal splash-crystal-two"></span>
+        <span class="splash-crystal splash-crystal-three"></span>
+      </div>
+    </section>
 
-    <main>
+    <div class="game-screen" id="game-screen" hidden>
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Field Notes Mineral Lab home">
+          <span class="wordmark-icon" aria-hidden="true">F</span>
+          <span>FIELD NOTES <span class="wordmark-divider">/</span> MINERAL LAB</span>
+        </a>
+        <p class="topbar-note"><span class="status-dot" aria-hidden="true"></span> INTERACTIVE FIELD GUIDE</p>
+      </header>
+
+      <main>
       <section class="intro" aria-labelledby="page-title">
         <div>
           <p class="eyebrow">THE IDENTIFICATION DESK <span>—</span> COLLECTION 01</p>
@@ -141,6 +159,7 @@
         </aside>
       </div>
       <footer class="page-footer"><span>FIELD NOTES <span class="wordmark-divider">/</span> MINERAL LAB</span><span>OBSERVE · TEST · IDENTIFY</span></footer>
-    </main>
+      </main>
+    </div>
   </body>
 </html>
