@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f0e7">
+    <meta name="description" content="A hands-on mineral identification lab. Test mystery samples and use your observations to identify them.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Field Notes — Mineral Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Field Notes Mineral Lab home">
+        <span class="wordmark-icon" aria-hidden="true">F</span>
+        <span>FIELD NOTES <span class="wordmark-divider">/</span> MINERAL LAB</span>
+      </a>
+      <p class="topbar-note"><span class="status-dot" aria-hidden="true"></span> INTERACTIVE FIELD GUIDE</p>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">THE IDENTIFICATION DESK <span>—</span> COLLECTION 01</p>
+          <h1 id="page-title">Look closer.<br><span>Find the story.</span></h1>
+          <p class="intro-copy">Six mystery minerals. A few simple tests. What can you discover?</p>
+        </div>
+        <div class="progress-card" aria-live="polite">
+          <span class="progress-label">COLLECTION IDENTIFIED</span>
+          <span class="progress-value"><strong id="identified-count">0</strong><span> / 6</span></span>
+          <span class="progress-track"><span id="progress-fill"></span></span>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <aside class="sample-rail" aria-labelledby="samples-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR TRAY</p>
+              <h2 id="samples-title">Samples <span id="sample-count">06</span></h2>
+            </div>
+            <span class="tray-mark" aria-hidden="true">↘</span>
+          </div>
+          <div class="sample-list" id="sample-list" aria-label="Mystery mineral samples"></div>
+          <p class="rail-hint"><span aria-hidden="true">↖</span> Select a sample to begin testing</p>
+        </aside>
+
+        <section class="specimen-panel" aria-labelledby="specimen-heading">
+          <div class="specimen-heading-row">
+            <div>
+              <p class="eyebrow">SPECIMEN <span id="specimen-number">01</span></p>
+              <h2 id="specimen-heading">A closer look</h2>
+            </div>
+            <span class="unknown-tag" id="specimen-status">UNKNOWN</span>
+          </div>
+
+          <div class="specimen-art" id="specimen-art" aria-label="Illustration of the selected mineral"></div>
+          <div class="specimen-caption">
+            <span><span class="caption-dot"></span> UNIDENTIFIED SAMPLE</span>
+            <span id="tests-count">NO TESTS YET</span>
+          </div>
+
+          <div class="test-area">
+            <div class="section-heading test-heading">
+              <div>
+                <p class="eyebrow">THE TEST BENCH</p>
+                <h3>Choose a test</h3>
+              </div>
+              <span class="bench-note">Tap to investigate <span aria-hidden="true">↘</span></span>
+            </div>
+
+            <div class="test-grid">
+              <section class="test-card hardness-card" aria-labelledby="hardness-title">
+                <div class="test-card-heading">
+                  <span class="test-icon hardness-icon" aria-hidden="true">H</span>
+                  <div><h4 id="hardness-title">Hardness</h4><p>Which tools can it scratch?</p></div>
+                </div>
+                <div class="tool-buttons" id="hardness-tools"></div>
+              </section>
+
+              <section class="test-card" aria-labelledby="uv-title">
+                <div class="test-card-heading">
+                  <span class="test-icon uv-icon" aria-hidden="true">✳</span>
+                  <div><h4 id="uv-title">UV light</h4><p>Check for fluorescence</p></div>
+                </div>
+                <button class="test-button" id="uv-test" type="button">
+                  <span class="tool-symbol" aria-hidden="true">◉</span>
+                  <span><strong>Shine UV light</strong><small>Toggle the lamp</small></span>
+                  <span class="button-arrow" aria-hidden="true">↗</span>
+                </button>
+              </section>
+
+              <section class="test-card" aria-labelledby="streak-title">
+                <div class="test-card-heading">
+                  <span class="test-icon streak-icon" aria-hidden="true">〰</span>
+                  <div><h4 id="streak-title">Scratch plate</h4><p>Reveal the powder color</p></div>
+                </div>
+                <button class="test-button" id="streak-test" type="button">
+                  <span class="tool-symbol" aria-hidden="true">▱</span>
+                  <span><strong>Make a streak</strong><small>Use the unglazed plate</small></span>
+                  <span class="button-arrow" aria-hidden="true">↗</span>
+                </button>
+              </section>
+
+              <section class="test-card acid-card" aria-labelledby="acid-title">
+                <div class="test-card-heading">
+                  <span class="test-icon acid-icon" aria-hidden="true">!</span>
+                  <div><h4 id="acid-title">Acid test</h4><p>Simulated dilute HCl reaction</p></div>
+                </div>
+                <button class="test-button" id="acid-test" type="button">
+                  <span class="tool-symbol" aria-hidden="true">◌</span>
+                  <span><strong>Add a drop</strong><small>Observe the reaction</small></span>
+                  <span class="button-arrow" aria-hidden="true">↗</span>
+                </button>
+              </section>
+            </div>
+            <p class="safety-note"><span aria-hidden="true">✳</span> <strong>Virtual lab:</strong> tests are simulations. Never handle hydrochloric acid outside a supervised, properly equipped lab.</p>
+          </div>
+        </section>
+
+        <aside class="notebook" aria-labelledby="notebook-title">
+          <div class="notebook-top">
+            <p class="eyebrow">FIELD JOURNAL <span>NO. <span id="journal-number">01</span></span></p>
+            <div class="notebook-title-row">
+              <h2 id="notebook-title">Observations</h2>
+              <span class="journal-icon" aria-hidden="true">✳</span>
+            </div>
+            <p class="notebook-intro">Keep track of the clues. They’ll help you make your call.</p>
+          </div>
+          <div class="observation-list" id="observation-list" aria-live="polite"></div>
+          <div class="identify-box">
+            <p class="eyebrow">YOUR IDENTIFICATION</p>
+            <label for="mineral-guess">This sample is…</label>
+            <select id="mineral-guess">
+              <option value="">Choose a mineral</option>
+            </select>
+            <button class="identify-button" id="identify-button" type="button">Make identification <span aria-hidden="true">↗</span></button>
+            <p class="guess-feedback" id="guess-feedback" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+      <footer class="page-footer"><span>FIELD NOTES <span class="wordmark-divider">/</span> MINERAL LAB</span><span>OBSERVE · TEST · IDENTIFY</span></footer>
+    </main>
+  </body>
+</html>
